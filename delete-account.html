@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mandi Khata - Account & Data Deletion Request</title>
+    <style>
+        :root {
+            --primary: #1B5E20;
+            --primary-dark: #0D2742;
+            --danger: #BA1A1A;
+            --bg: #F8F9FA;
+            --surface: #FFFFFF;
+            --text: #1C1B1F;
+            --text-secondary: #49454F;
+            --border: #E0E2EC;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--bg);
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 720px;
+            margin: 40px auto;
+            background: var(--surface);
+            padding: 36px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+        }
+        h1 {
+            color: var(--primary-dark);
+            margin-top: 0;
+            font-size: 26px;
+        }
+        h2 {
+            color: var(--primary);
+            font-size: 18px;
+            margin-top: 28px;
+            border-bottom: 2px solid #E8F5E9;
+            padding-bottom: 6px;
+        }
+        p, li {
+            color: var(--text-secondary);
+            font-size: 15px;
+        }
+        ul {
+            padding-left: 20px;
+        }
+        .badge {
+            display: inline-block;
+            background: #E8F5E9;
+            color: var(--primary);
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        .card-danger {
+            background: #FFEDEC;
+            border-left: 4px solid var(--danger);
+            padding: 16px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .card-danger p {
+            color: #410002;
+            margin: 0;
+            font-size: 14px;
+        }
+        .step-box {
+            background: #F1F8E9;
+            border: 1px solid #C8E6C9;
+            padding: 16px;
+            border-radius: 8px;
+            margin: 16px 0;
+        }
+        .step-box ol {
+            margin: 0;
+            padding-left: 20px;
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        input[type="email"], textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+        button {
+            background: var(--danger);
+            color: #FFFFFF;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 15px;
+        }
+        button:hover {
+            opacity: 0.9;
+        }
+        .footer-note {
+            margin-top: 32px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            font-size: 13px;
+            color: #79747E;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <span class="badge">Google Play Data Safety & User Trust</span>
+    <h1>Mandi Khata: Account & Business Data Deletion Request</h1>
+    <p>In compliance with the Google Play User Data Policy, Mandi Khata provides two ways to delete your account, business credentials, and all trade records.</p>
+
+    <div class="card-danger">
+        <p><strong>Permanent & Irreversible:</strong> Deleting your account will immediately and permanently erase all farmer khata ledgers, Watak consignment slips, auction pricing records, stock inventories, and cloud sync backups. This cannot be undone.</p>
+    </div>
+
+    <h2>Option 1: In-App Immediate Deletion (Recommended)</h2>
+    <p>If you still have the Mandi Khata app installed on your Android device:</p>
+    <div class="step-box">
+        <ol>
+            <li>Open the <strong>Mandi Khata</strong> app.</li>
+            <li>Tap on <strong>All Modules</strong> in the bottom navigation bar and select <strong>Business Settings</strong>.</li>
+            <li>Scroll down to <strong>Section 5: Account, Privacy & Support</strong>.</li>
+            <li>Tap <strong>"Delete My Account and Data"</strong>.</li>
+            <li>Read the confirmation summary and tap <strong>"Permanently Delete"</strong>.</li>
+        </ol>
+    </div>
+    <p><em>Outcome: When signed in, the app calls the server deletion endpoint first (purging sole-member businesses and Storage files via the Storage API, or transferring ownership for shared businesses) and, once confirmed, immediately erases all 29 local Room database tables and terminates your session.</em></p>
+
+    <h2>Option 2: Web-Based Deletion Request (If App Is Uninstalled)</h2>
+    <p>If you uninstalled the application and need your cloud account or synchronized data purged from our servers, submit your request below or email us directly:</p>
+
+    <form onsubmit="handleWebDeletionSubmit(event)">
+        <div class="form-group">
+            <label for="userEmail">Registered Account Email Address *</label>
+            <input type="email" id="userEmail" required placeholder="e.g. trader@example.com">
+        </div>
+        <div class="form-group">
+            <label for="businessName">Firm / Mandi Agency Name (Optional)</label>
+            <input type="text" id="businessName" placeholder="e.g. Kashmir Apple Vyapar">
+        </div>
+        <div class="form-group">
+            <label for="deletionReason">Reason or Additional Notes (Optional)</label>
+            <textarea id="deletionReason" rows="3" placeholder="Please delete all my cloud backups and account profile..."></textarea>
+        </div>
+        <button type="submit">Submit Deletion Request</button>
+    </form>
+
+    <div id="submitNotice" style="display:none; margin-top: 16px; padding: 12px; background: #E8F5E9; border-radius: 8px; color: #1B5E20; font-weight: 500;">
+        ✓ Deletion request initiated. An email draft has been generated for developer processing.
+    </div>
+
+    <h2>Data Types Deleted vs Retained</h2>
+    <ul>
+        <li><strong>Deleted:</strong> Registered user email, authentication tokens, business profiles, party/grower accounts, Watak slips, payment histories, stock lots, and generated PDF documents.</li>
+        <li><strong>Retained:</strong> <em>Zero.</em> We do not retain any residual commercial records, farmer phone numbers, or ledger entries once deletion is confirmed.</li>
+        <li><strong>Timeframe:</strong> In-app deletions take effect immediately. Web-based email requests are manually verified and processed within 7 calendar days.</li>
+    </ul>
+
+    <div class="footer-note">
+        <p><strong>App:</strong> Mandi Khata (Package: <code>com.zahidbhat.mandikhata</code>)<br>
+        <strong>Support Contact:</strong> <span id="supportEmailPlaceholder">SUPPORT_EMAIL (Replace in AppConfig.kt)</span><br>
+        <strong>Hosting Instructions:</strong> Host this static HTML file on your GitHub Pages (<code>https://&lt;username&gt;.github.io/mandikhata/delete-account.html</code>) or your official custom domain, and paste the public URL into Google Play Console under <em>App content &gt; Account deletion URL</em>.</p>
+    </div>
+</div>
+
+<script>
+    function handleWebDeletionSubmit(e) {
+        e.preventDefault();
+        const email = document.getElementById('userEmail').value;
+        const biz = document.getElementById('businessName').value;
+        const notes = document.getElementById('deletionReason').value;
+
+        const subject = encodeURIComponent("Mandi Khata Account Deletion Request: " + email);
+        const body = encodeURIComponent(
+            "Hello Mandi Khata Support Team,\n\n" +
+            "Please permanently delete my user account and all associated cloud data in accordance with the Google Play Account Deletion Policy.\n\n" +
+            "Registered Email: " + email + "\n" +
+            "Firm Name: " + (biz || "N/A") + "\n" +
+            "Reason: " + (notes || "N/A") + "\n\n" +
+            "Thank you."
+        );
+
+        window.location.href = "mailto:SUPPORT_EMAIL?subject=" + subject + "&body=" + body;
+        document.getElementById('submitNotice').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
