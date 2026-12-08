@@ -3,8 +3,8 @@
 **Effective Date:** November 2026  
 **Last Updated:** November 2026  
 **Application Name:** Mandi Khata  
-**Application ID:** `com.zahidbhat.mandikhata` (or your configured `com.<MYNAME>.mandikhata`)  
-**Developer Support Email:** `SUPPORT_EMAIL` *(Replace in AppConfig.kt and this policy before release)*  
+**Application ID:** `com.zahidbhat.mandikhata`  
+**Developer Support Email:** `manzoorzahid156@gmail.com`
 
 ---
 
@@ -54,7 +54,7 @@ We do **not** sell, rent, or trade your commercial records or farmer contact det
 - **Internet (`android.permission.INTERNET`):** Used to communicate with Supabase servers for authentication and data synchronization when you sign in, and for checking network connectivity.
 - **Notifications (`android.permission.POST_NOTIFICATIONS`):** Used on Android 13+ to display scheduled payment, loan due-date, backup, and consignment reminders.
 - **Exact Alarms (`android.permission.SCHEDULE_EXACT_ALARM`):** Used on Android 12+ to schedule timed business reminders cleanly, with an inexact fallback if exact-alarm permission is denied.
-- **Document Sharing:** When you tap "Share PDF" or "WhatsApp Bill", the app uses standard Android system intents and a secure `FileProvider` (`${applicationId}.fileprovider`) to share the document with the app you select. No data is shared without your explicit action.
+- **Document Sharing:** When you tap "Share PDF" or "WhatsApp Bill", the app uses standard Android system intents and a secure `FileProvider` (`com.zahidbhat.mandikhata.fileprovider`) to share the document with the app you select. No data is shared without your explicit action.
 - **Storage Access Framework (SAF):** When saving or restoring database backup files, the app uses Android's system document picker (`ACTION_CREATE_DOCUMENT` / `ACTION_OPEN_DOCUMENT`). The app does not request broad storage permissions (`READ_EXTERNAL_STORAGE` or `MANAGE_EXTERNAL_STORAGE`).
 - **Advertising & Consent (Google AdMob & UMP — Free Tier Only):**
   - Mandi Khata displays banner ads and optional user-initiated rewarded video ads **only to Free-tier users** via Google AdMob (`com.google.android.gms:play-services-ads`) and Google's User Messaging Platform (`com.google.android.ump:user-messaging-platform`).
@@ -80,7 +80,7 @@ You maintain complete ownership and control over your records.
 
 ### A. In-App Complete Deletion
 You can permanently delete all your data at any time directly inside the app:
-1. Open Mandi Khata $\rightarrow$ **Settings** (under All Modules).
+1. Open Mandi Khata → **Settings** (under All Modules).
 2. Scroll to **Account, Privacy & Support**.
 3. Tap **"Delete My Account and Data"** (an optional backup export is offered before confirming).
 4. **Action Taken:**
@@ -89,8 +89,8 @@ You can permanently delete all your data at any time directly inside the app:
 
 ### B. Web Deletion Request (Outside the App)
 If you uninstalled the app and wish to delete your cloud account and stored data, submit a deletion request via our web page:
-- **Deletion Request URL:** `ACCOUNT_DELETION_URL` *(See `docs/delete-account.html`)*
-- Or email our support contact at `SUPPORT_EMAIL` with your registered account email. Web requests are verified and processed within 7 calendar days.
+- **Deletion Request URL:** https://manzoorzahid156-lgtm.github.io/mandi-khata/delete-account.html
+- Or email our support contact at `manzoorzahid156@gmail.com` with your registered account email. Web requests are verified and processed within 7 calendar days.
 
 ---
 
@@ -99,10 +99,9 @@ If you uninstalled the app and wish to delete your cloud account and stored data
 For any questions regarding this Privacy Policy, your trade records, or data deletion requests, please contact:
 
 **Developer Support Contact:**  
-- **Email:** `SUPPORT_EMAIL` *(Set your production email in `AppConfig.kt`)*  
-- **Helpline:** `SUPPORT_PHONE` *(Optional - set in `AppConfig.kt` or leave blank)*  
-- **Official Policy URL:** `PRIVACY_POLICY_URL`  
-- **Account Deletion URL:** `ACCOUNT_DELETION_URL`
+- **Email:** `manzoorzahid156@gmail.com`  
+- **Official Policy URL:** https://manzoorzahid156-lgtm.github.io/mandi-khata/PRIVACY_POLICY.html  
+- **Account Deletion URL:** https://manzoorzahid156-lgtm.github.io/mandi-khata/delete-account.html
 
 ---
 
@@ -111,7 +110,6 @@ For any questions regarding this Privacy Policy, your trade records, or data del
 Where applicable to Data Principals in India under the **Digital Personal Data Protection Act, 2023 (DPDP Act)** and notified rules:
 - **Data Fiduciary:** Mandi Khata acts as the Data Fiduciary for account/registration data collected directly from you, while your firm/commission agent remains responsible as the primary business controller for farmer and buyer contact details entered into your private khata ledger.
 - **Notice, Purpose Limitation & Consent:** You are shown clear notice before optional cloud sign-in, encrypted cloud backups, or Free-tier Google AdMob/UMP ads, and you can use Mandi Khata 100% locally without creating a cloud account.
-- **Withdrawal of Consent & Erasure:** You may revoke ad personalization/consent via **Settings → Privacy options**, disable auto-backup anytime, or permanently erase your cloud and local data using **Settings → Delete My Account and Data** (or via `ACCOUNT_DELETION_URL`).
+- **Withdrawal of Consent & Erasure:** You may revoke ad personalization/consent via **Settings → Privacy options**, disable auto-backup anytime, or permanently erase your cloud and local data using **Settings → Delete My Account and Data** (or via https://manzoorzahid156-lgtm.github.io/mandi-khata/delete-account.html).
 - **Data Principal Rights:** Subject to legal/tax record-keeping obligations, you have the right to access summaries of your stored personal data, request correction of inaccurate profile records, nominate an authorized representative, and seek grievance redressal.
-- **Grievance Officer Contact:** Contact the developer's Grievance Officer at `SUPPORT_EMAIL` with subject line `"DPDP Grievance — Mandi Khata"`. Verified requests are acknowledged promptly and resolved within legally mandated timelines (target within 7 calendar days for account deletion/correction).
-  
+- **Grievance Officer Contact:** Contact the developer's Grievance Officer at `manzoorzahid156@gmail.com` with subject line `"DPDP Grievance — Mandi Khata"`. Verified requests are acknowledged promptly and resolved within legally mandated timelines (target within 7 calendar days for account deletion/correction).
